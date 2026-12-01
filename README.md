@@ -4,7 +4,7 @@ Assistant intelligent de gestion et d'exploitation des connaissances d'entrepris
 
 1. Présentation du projet
 
-Knowledge Assistant RAG est un projet de développement d'un assistant intelligent destiné à faciliter l'accès aux connaissances internes d'une entreprise.
+Conception et  développement d'un assistant intelligent destiné à faciliter l'accès aux connaissances internes d'une entreprise.
 
 Basé sur une architecture Retrieval-Augmented Generation (RAG), cet assistant permettra d'interroger une base documentaire interne et de générer des réponses contextualisées à partir des informations extraites des documents de référence.
 
