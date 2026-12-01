@@ -151,8 +151,18 @@ Statut
 M0 — Setup et architecture : terminé.
 
 8.État d'avancement
-Phase actuelle : M1 — Initialisation du projet.
+Phase actuelle : M1 — Ingestion.
 
 Statut : En cours de développement.
 
+9. cadrage de projet : 
+Un assistant intelligent de support IT pour une entreprise.
 
+Son objectif : aider les collaborateurs à résoudre des problèmes informatiques à partir d'une base documentaire interne.
+
+Exemples :
+- Réinitialisation d'un mot de passe Windows.
+- Problème de connexion VPN.
+- Configuration d'une imprimante réseau.
+- Problème d'accès à un serveur Linux.
+- Demande d'accès à une application.
