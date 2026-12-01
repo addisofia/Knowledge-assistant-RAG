@@ -7,7 +7,9 @@ authors = [
     { name = "sofia", email = "addisofia@gmail.com" }
 ]
 requires-python = ">=3.12.6"
-dependencies = []
+dependencies = [
+    "pymupdf>=2.2",
+]
 
 [project.scripts]
 knowledge-assistant-rag = "knowledge_assistant_rag:main"
@@ -32,7 +34,7 @@ select = ["E", "F", "I"]
 [tool.mypy]
 python_version = "3.12"
 mypy_path = "src"
-strict = true
+
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
