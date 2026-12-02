@@ -1,13 +1,14 @@
-
 from pathlib import Path
 
 import pymupdf
 
+from knowledge_assistant_rag.schema import Document
 
-def load_pdf(file_path: Path) -> list[dict[str, str | int]]:
+
+def load_pdf(file_path: Path) -> list[Document]:
     """Extract text from a PDF, page by page."""
 
-    documents: list[dict[str, str | int]] = []
+    documents: list[Document] = []
 
     with pymupdf.open(file_path) as pdf:
         for page_number, page in enumerate(pdf, start=1):
@@ -17,11 +18,11 @@ def load_pdf(file_path: Path) -> list[dict[str, str | int]]:
                 continue
 
             documents.append(
-                {
-                    "source": file_path.name,
-                    "page": page_number,
-                    "content": text,
-                }
+                Document(
+                    source=file_path.name,
+                    page=page_number,
+                    content=text,
+                )
             )
 
     return documents

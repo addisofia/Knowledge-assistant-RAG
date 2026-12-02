@@ -67,16 +67,16 @@ L'architecture RAG envisagée repose sur deux processus complémentaires.
 Le projet est organisé en plusieurs phases progressives. Chaque milestone correspond à un objectif technique et à des livrables identifiables.
 
 Jalon	 Objectif	Livrable (critère de fin)
-M0. Cadrage (2-3 jours)	Choisir le cas d'usage et les données	Un README avec le problème, le corpus (au moins 30 à 50 documents), 3 utilisateurs types et 20 questions réelles que le système doit savoir traiter
-M1. Ingestion	Charger, nettoyer et découper les documents	Un script reproductible qui produit des chunks avec métadonnées (source, page, date). Un test unitaire sur le découpage
-M2. Indexation et recherche	Embeddings, base vectorielle, recherche	Une fonction de recherche qui renvoie les top-k passages avec leur score. Vous pouvez expliquer pourquoi tel chunk est remonté
-M3. Génération avec citations	Prompt, appel LLM, réponse sourcée	Réponses qui citent leurs sources et disent « je ne sais pas » quand le contexte manque
-M4. API FastAPI	Exposer le système	Endpoints d'ingestion et de requête, schémas Pydantic typés, gestion d'erreurs, streaming si possible
-M5. Évaluation	Mesurer au lieu de deviner	Un jeu de test de 30 à 50 questions avec réponses attendues, des métriques de retrieval (le bon passage est-il dans le top-k ?) et de fidélité, un rapport avant/après chaque changement
-M6. Qualité et sécurité	Tests, robustesse, risques	Tests automatisés, protection contre l'injection de prompt dans les documents, secrets hors du code, limites de coût et de taille
-M7. Observabilité et déploiement	Production	Logs structurés, traces des appels LLM, suivi des coûts et de la latence, Docker, CI/CD, déploiement sur AWS
-M8. Documentation	Portfolio	README GitHub avec schéma d'architecture, décisions techniques et compromis, démo en ligne, résultats de l'évaluation
-
+M0 — Setup et architecture	Structure du projet, environnement Python, configuration, Ruff, Mypy, Pytest et CI GitHub Actions.
+M1. Cadrage et ingestion	Définition du cas d'usage, constitution du corpus PDF, extraction du texte, modèle Document, pipeline d'ingestion et tests.
+M2 — Chunking et métadonnées,Découper les documents en passages pertinents et enrichir chaque passage avec ses métadonnées.
+M3 — Embeddings et Qdrant. Transformer les passages en vecteurs et les stocker dans une base vectorielle.
+M4 — Retrieval Retrouver les passages les plus pertinents pour chaque question.
+M5 — Génération des réponsesConnecter un LLM au contexte récupéré pour produire des réponses fiables et sourcées.
+M6 — Évaluation,Mesurer la qualité de la recherche et des réponses avec un jeu de questions de référence.
+M7 — API et interface	Développer une API FastAPI, une interface Streamlit et la conteneurisation Docker
+M8 — Sécurité et observabilité	Gérer les secrets, les injections de prompt, les logs, les performances et les coûts.
+M9 — Déploiement et CI/CD Déployer sur AWS, automatiser les pipelines et finaliser la documentation technique
 
 
 6. Stack technologique prévisionnel
@@ -150,19 +150,64 @@ Statut
 
 M0 — Setup et architecture : terminé.
 
-8.État d'avancement
-Phase actuelle : M1 — Ingestion.
+M1 — Cadrage et ingestion des documents  Terminé
 
-Statut : En cours de développement.
-
-9. cadrage de projet : 
 Un assistant intelligent de support IT pour une entreprise.
 
-Son objectif : aider les collaborateurs à résoudre des problèmes informatiques à partir d'une base documentaire interne.
+Objectif : définir le périmètre fonctionnel du Knowledge Assistant et mettre en place un pipeline d'ingestion permettant d'extraire et de structurer le contenu des documents PDF.
 
-Exemples :
-- Réinitialisation d'un mot de passe Windows.
-- Problème de connexion VPN.
-- Configuration d'une imprimante réseau.
-- Problème d'accès à un serveur Linux.
-- Demande d'accès à une application.
+Travaux réalisés :
+
+Définition du cas d'usage : assistant de support informatique pour les environnements d'entreprise.
+
+Définition du périmètre technique : Docker, Linux et réseau.
+
+Constitution d'un premier corpus documentaire de 3 fichiers PDF.
+
+Implémentation de la découverte récursive des fichiers dans le répertoire data/raw/.
+
+Filtrage des fichiers PDF.
+
+Extraction du texte page par page avec PyMuPDF.
+
+Création d'un modèle de données commun Document avec dataclass.
+
+Agrégation des documents extraits et orchestration du pipeline d'ingestion.
+
+Mise en place de tests automatisés avec Pytest.
+
+Création d'un script d'exécution reproductible : scripts/ingest.py.
+
+Architecture réalisée :
+
+data/raw/
+    ├── Docker/
+    ├── linux/
+    └── network/
+
+scripts/
+    └── ingest.py
+
+src/knowledge_assistant_rag/
+    ├── ingestion/
+    │   ├── pdf_loader.py
+    │   └── pipeline.py
+    └── schema.py
+
+tests/
+    └── unit/
+        └── ingestion/
+
+Résultat obtenu :
+
+Pipeline d'ingestion PDF opérationnel.
+
+Extraction de 35 documents (pages PDF contenant du texte) à partir du corpus initial.
+
+Tests automatisés validés.
+
+Vérifications de qualité du code avec Ruff et Mypy.
+
+Technologies : Python 3.12, PyMuPDF, Pytest, Ruff, Mypy, uv.
+
+Prochain milestone : M2 — Chunking et métadonnées.

@@ -1,0 +1,8 @@
+{
+  "id": "Q001",
+  "question": "Comment vérifier la configuration réseau d'un serveur Linux ?",
+  "category": "linux",
+  "expected_source": "Guide_Depannage_Linux_Serveur.pdf",
+  "expected_pages": [2],
+  "expected_answer": "Réponse à compléter après vérification du document."
+}
